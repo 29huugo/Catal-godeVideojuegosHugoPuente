@@ -1,4 +1,4 @@
-// 1.Clase videojuego
+// Clase Videojuego
 class Videojuego {
     constructor(titulo, genero, plataforma, año) {
         this.titulo = titulo;
@@ -12,43 +12,45 @@ class Videojuego {
     }
 }
 
-// 2. Array donde se guardan todos
-
+// Array donde se guardan los juegos
 let catalogo = [];
 
-
-// 3. Mostrar catálogo en pantalla
+// Función para mostrar el catálogo
 function mostrarCatalogo() {
     const contenedor = document.getElementById("lista");
-    contenedor.innerHTML = "";
+    contenedor.innerHTML = ""; // Limpiar lista
 
     if (catalogo.length === 0) {
         contenedor.innerHTML = "<p>No hay juegos añadidos aún.</p>";
         return;
     }
 
-    catalogo.forEach(juego => {
+    catalogo.forEach((juego, index) => {
         const p = document.createElement("p");
-        p.textContent = juego.resumen();
+        p.textContent = `${index + 1}. ${juego.resumen()}`;
         contenedor.appendChild(p);
     });
 }
 
-
-// 4. Procesar formulario
+// Evento al enviar el formulario
 document.getElementById("formJuego").addEventListener("submit", function(e) {
     e.preventDefault();
 
-    const titulo = document.getElementById("titulo").value;
-    const genero = document.getElementById("genero").value;
-    const plataforma = document.getElementById("plataforma").value;
-    const año = document.getElementById("año").value;
+    const titulo = document.getElementById("titulo").value.trim();
+    const genero = document.getElementById("genero").value.trim();
+    const plataforma = document.getElementById("plataforma").value.trim();
+    const año = document.getElementById("año").value.trim();
 
-    const nuevo = new Videojuego(titulo, genero, plataforma, año);
-    catalogo.push(nuevo);
+    if (!titulo || !genero || !plataforma || !año) return;
 
-    alert("Videojuego añadido:\n" + nuevo.resumen());
+    const nuevoJuego = new Videojuego(titulo, genero, plataforma, año);
+    catalogo.push(nuevoJuego);
+
+    alert("Videojuego añadido:\n" + nuevoJuego.resumen());
 
     mostrarCatalogo();
-    this.reset();
+    this.reset(); // Limpiar formulario
 });
+
+// Mostrar la lista inicial (en caso de que esté vacía)
+mostrarCatalogo();
