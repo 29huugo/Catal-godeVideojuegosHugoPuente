@@ -1,0 +1,34 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Catálogo de Videojuegos</title>
+    <link rel="stylesheet" href="estiloformulario.css">
+</head>
+<body>
+
+    <h2>Catálogo de Videojuegos</h2>
+
+    <form id="formJuego">
+        <label>Título:</label>
+        <input type="text" id="titulo" required>
+
+        <label>Género:</label>
+        <input type="text" id="genero" required>
+
+        <label>Plataforma:</label>
+        <input type="text" id="plataforma" required>
+
+        <label>Año:</label>
+        <input type="number" id="año" required>
+
+        <button type="submit">Agregar</button>
+    </form>
+
+    <h2>Listado de videojuegos</h2>
+    <div id="lista"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
